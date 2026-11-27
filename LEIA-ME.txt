@@ -1,0 +1,8 @@
+VETNUTRI — versão instalável para Android (PWA)
+
+COMO INSTALAR
+1. Abra o endereço HTTPS no Chrome do Android.
+2. No menu ⋮, escolha "Instalar app" ou "Adicionar à tela inicial".
+3. Confirme. Após a primeira carga, o app poderá funcionar offline.
+
+Esta versão é um PWA, não um APK nativo. Os cálculos são feitos localmente no navegador.
