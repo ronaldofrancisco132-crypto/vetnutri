@@ -1,0 +1,2 @@
+Débito Urinário Vet — PWA instalável para Android.
+Abra o endereço HTTPS no Chrome do Android, toque no menu ⋮ e escolha Instalar app ou Adicionar à tela inicial. Esta versão é um PWA, não um APK nativo. A primeira carga deve ocorrer com internet; o service worker permite uso offline depois.
