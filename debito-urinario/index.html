@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123C46"><title>Débito Urinário Vet</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--navy:#123c46;--teal:#167d78;--bg:#f3f6f7;--ink:#172b32;--muted:#667980;--line:#dce5e7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 18px 26px}header .eyebrow{font-size:12px;letter-spacing:1.5px;opacity:.75;font-weight:700}h1{font-size:25px;margin:5px 0 4px}header p{margin:0;color:#d4e4e6;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #18363d08}
+h2{font-size:16px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field:last-child{margin-bottom:0}label{font-size:12px;font-weight:700;color:#52666d}input,select{width:100%;border:1px solid #cbd8db;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink);min-width:0}input:focus,select:focus{outline:2px solid #83c5bf;border-color:var(--teal)}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.method button{border:1px solid var(--line);background:white;border-radius:11px;padding:12px 8px;font-weight:700;color:var(--ink);cursor:pointer}.method button.active{background:#e7f3f1;border:2px solid var(--teal);color:#12635f}
+.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0 0}
+.primary{width:100%;border:0;border-radius:12px;background:var(--teal);color:white;padding:14px;font-weight:800;font-size:15px;cursor:pointer}.secondary{border:1px solid var(--line);border-radius:10px;background:white;padding:10px 12px;font-weight:700;color:var(--navy);cursor:pointer}
+.result{background:var(--navy);color:white;border-radius:16px;padding:18px;margin-bottom:14px}.result .small{font-size:12px;color:#c9dcdf}.value{font-size:36px;font-weight:800;letter-spacing:-1px;margin:4px 0}.unit{font-size:14px;color:#d2e5e6}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.metric{background:#ffffff14;border-radius:10px;padding:10px}.metric span{display:block;font-size:11px;color:#c9dcdf}.metric strong{font-size:17px}
+.status{font-size:12px;line-height:1.45;margin-top:12px;color:#e3eeee}.history-item{border-top:1px solid var(--line);padding:11px 0;display:flex;justify-content:space-between;gap:10px}.history-item:first-child{border-top:0}.history-item strong{display:block}.history-item small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:4px 10px 24px}@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}main{padding:12px}.card{padding:14px}.value{font-size:32px}}
+</style></head><body>
+<header><div class="eyebrow">FERRAMENTA CLÍNICA</div><h1>Débito Urinário Vet</h1><p>Calculadora de produção urinária para cães e gatos</p></header>
+<main>
+<section class="card"><h2>1. Identificação do paciente</h2><div class="grid">
+<div class="field"><label for="patient">Nome do paciente</label><input id="patient" placeholder="Ex.: Luna"></div>
+<div class="field"><label for="species">Espécie</label><select id="species"><option value="Canino">Canino</option><option value="Felino">Felino</option><option value="Outro">Outro</option></select></div>
+<div class="field"><label for="weight">Peso corporal (kg) *</label><input id="weight" type="number" min="0.01" step="0.01" placeholder="Ex.: 2,10"></div></div></section>
+<section class="card"><h2>2. Método de mensuração</h2><div class="method"><button id="padBtn" class="active" type="button">Tapete higiênico</button><button id="catBtn" type="button">Paciente sondado</button></div>
+<div id="padFields"><div class="grid"><div class="field"><label for="dry">Peso do tapete seco (g) *</label><input id="dry" type="number" min="0" step="0.1" placeholder="Ex.: 18"></div><div class="field"><label for="wet">Peso após micção (g) *</label><input id="wet" type="number" min="0" step="0.1" placeholder="Ex.: 83"></div></div><p class="hint">O aplicativo considera aproximadamente 1 g de ganho de peso = 1 mL de urina. Evite contaminação por água, fezes ou outros líquidos.</p></div>
+<div id="catFields" class="hidden"><div class="field"><label for="volume">Volume urinário coletado (mL) *</label><input id="volume" type="number" min="0" step="0.1" placeholder="Ex.: 65"></div><p class="hint">Informe o volume efetivamente mensurado no coletor durante o intervalo selecionado. Esvazie/zerar o sistema no início da mensuração.</p></div></section>
+<section class="card"><h2>3. Período de mensuração</h2><div class="grid"><div class="field"><label for="start">Data e horário inicial *</label><input id="start" type="datetime-local"></div><div class="field"><label for="end">Data e horário final *</label><input id="end" type="datetime-local"></div></div><p class="hint">Use o horário real de início e término da coleta. O tempo será calculado automaticamente.</p></section>
+<button class="primary" id="calculate">Calcular débito urinário</button>
+<div id="result" class="result hidden" aria-live="polite"><div class="small">DÉBITO URINÁRIO CALCULADO</div><div class="value" id="rate">—</div><div class="unit">mL/kg/h</div><div class="metrics"><div class="metric"><span>Volume estimado/coletado</span><strong id="outVolume">—</strong></div><div class="metric"><span>Tempo de mensuração</span><strong id="outTime">—</strong></div></div><div class="status" id="summary"></div></div>
+<div id="error" class="hint" role="alert"></div>
+<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Histórico desta sessão</h2><button class="secondary" id="clearHistory" type="button">Limpar</button></div><div id="history"><p class="hint">Os cálculos adicionados aparecerão aqui.</p></div></div>
+<p class="hint">Ferramenta de apoio ao cálculo. Interprete o resultado considerando o quadro clínico, fluidoterapia, perdas, função renal e possíveis falhas de coleta. A mensuração por tapete é estimativa e pode sofrer interferências.</p>
+</main><footer>Débito Urinário Vet • Calculadora de apoio à rotina veterinária</footer>
+<script>
+let method='pad',last=null,history=[];const $=id=>document.getElementById(id);
+function localDate(d){const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`}
+const now=new Date();$('end').value=localDate(now);$('start').value=localDate(new Date(now.getTime()-3600000));
+function setMethod(m){method=m;$('padBtn').classList.toggle('active',m==='pad');$('catBtn').classList.toggle('active',m==='cat');$('padFields').classList.toggle('hidden',m!=='pad');$('catFields').classList.toggle('hidden',m!=='cat');$('error').textContent='';$('result').classList.add('hidden');add.style.display='none'}
+$('padBtn').onclick=()=>setMethod('pad');$('catBtn').onclick=()=>setMethod('cat');
+function fmt(n,d=2){return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function calc(){last=null;add.style.display='none';$('error').textContent='';$('result').classList.add('hidden');
+const weight=Number($('weight').value),start=new Date($('start').value),end=new Date($('end').value);
+if(!weight||weight<=0){$('error').textContent='Informe um peso corporal válido.';return}
+if(!$('start').value||!$('end').value||!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())){$('error').textContent='Informe a data e o horário inicial e final.';return}
+const hours=(end-start)/3600000;if(hours<=0){$('error').textContent='O horário final deve ser posterior ao horário inicial.';return}
+let vol;if(method==='pad'){const dry=$('dry').value,wet=$('wet').value;if(dry===''||wet===''){$('error').textContent='Informe o peso seco e o peso após a micção.';return}vol=Number(wet)-Number(dry);if(!Number.isFinite(vol)||vol<0){$('error').textContent='O peso após a micção não pode ser menor que o peso seco.';return}}
+else{if($('volume').value===''){$('error').textContent='Informe o volume urinário coletado.';return}vol=Number($('volume').value);if(!Number.isFinite(vol)||vol<0){$('error').textContent='Informe um volume válido.';return}}
+const rate=vol/(weight*hours);last={patient:$('patient').value.trim()||'Sem identificação',species:$('species').value,weight,method:method==='pad'?'Tapete':'Sondado',vol,hours,rate,start:$('start').value,end:$('end').value};
+$('rate').textContent=fmt(rate,2);$('outVolume').textContent=fmt(vol,1)+' mL';$('outTime').textContent=fmt(hours,2)+' h';
+$('summary').textContent=`${last.patient} • ${last.species} • ${last.method}. Fórmula: ${fmt(vol,1)} mL ÷ (${fmt(weight,2)} kg × ${fmt(hours,2)} h).`;
+$('result').classList.remove('hidden');add.style.display='block'}
+$('calculate').onclick=calc;
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHistory(){const root=$('history');if(!history.length){root.innerHTML='<p class="hint">Os cálculos adicionados aparecerão aqui.</p>';return}
+root.innerHTML=history.map(x=>`<div class="history-item"><div><strong>${escapeHtml(x.patient)} — ${x.method}</strong><small>${escapeHtml(x.species)} • ${fmt(x.vol,1)} mL • ${fmt(x.hours,2)} h</small></div><strong>${fmt(x.rate,2)}<small> mL/kg/h</small></strong></div>`).join('')}
+const add=document.createElement('button');add.className='secondary';add.type='button';add.textContent='Adicionar resultado ao histórico';add.style.width='100%';add.style.marginTop='10px';add.style.display='none';$('result').after(add);
+add.onclick=()=>{if(!last)return;history.unshift({...last});renderHistory();add.textContent='Resultado adicionado ✓';setTimeout(()=>add.textContent='Adicionar resultado ao histórico',1400)};
+$('clearHistory').onclick=()=>{history=[];renderHistory()};
+</script>
+<script>if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn))}</script>
+</body></html>
