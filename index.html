@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b4a">
+<title>VetNutri | Calculadora Nutricional</title>
+<style>
+:root{--navy:#123b4a;--teal:#167b80;--mint:#eaf6f4;--bg:#f4f7f8;--ink:#18323b;--muted:#667980;--line:#dce6e8;--white:#fff;--gold:#d79b3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#123b4a,#167b80);color:white;padding:24px 18px 28px;border-radius:0 0 26px 26px}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:26px}
+h1{font-size:24px;margin:0;font-weight:750;letter-spacing:-.5px}header p{margin:5px 0 0;color:#d7eeee;font-size:13px}
+main{max-width:760px;margin:18px auto;padding:0 14px 30px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #143b4a08}
+h2{font-size:16px;margin:0 0 15px;color:var(--navy)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#52666d}
+input,select{width:100%;border:1px solid #ccdadd;border-radius:11px;padding:12px 11px;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #167b8018}
+.segment{display:flex;background:#edf3f4;padding:4px;border-radius:12px;gap:4px}.segment button{flex:1;border:0;border-radius:9px;padding:10px;background:transparent;color:#536970;font-weight:700}.segment button.active{background:white;color:var(--teal);box-shadow:0 2px 6px #173b4a14}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.results{background:var(--navy);color:white;border-radius:18px;padding:18px;margin-bottom:14px}.results h2{color:white;margin-bottom:14px}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#ffffff12;border:1px solid #ffffff18;border-radius:13px;padding:13px}.metric span{display:block;color:#c8e2e4;font-size:11px;font-weight:650;margin-bottom:7px}.metric strong{font-size:23px;letter-spacing:-.5px}.metric small{font-size:12px;color:#c8e2e4}
+.primary{width:100%;border:0;border-radius:12px;padding:14px;background:var(--teal);color:white;font-weight:800;font-size:15px;cursor:pointer}.secondary{border:1px solid var(--line);border-radius:12px;background:white;padding:11px 14px;font-weight:700;color:var(--navy);cursor:pointer}
+.actions{display:flex;gap:10px;margin:12px 0 18px}.actions>*{flex:1}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 18px 22px;line-height:1.6}
+.hidden{display:none!important}
+@media(max-width:420px){.grid{gap:10px}.card{padding:15px}.metric strong{font-size:21px}.resultgrid{gap:8px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><div class="head"><div class="logo">🐾</div><div><h1>VetNutri</h1><p>Calculadora de energia e alimentação • Cães e gatos</p></div></div></header>
+<main>
+<section class="card">
+<h2>Paciente</h2>
+<div class="segment" role="group" aria-label="Espécie">
+<button type="button" class="active" id="dog">🐶 Cão</button><button type="button" id="cat">🐱 Gato</button>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label for="weight">Peso atual (kg)</label><input id="weight" type="number" min="0.1" step="0.01" value="10"></div>
+<div class="field"><label for="factor">Fator energético (MER)</label><select id="factor"><option value="1">1,0 × RER</option><option value="1.2">1,2 × RER</option><option value="1.4" selected>1,4 × RER</option><option value="1.6">1,6 × RER</option><option value="1.8">1,8 × RER</option><option value="2">2,0 × RER</option><option value="2.2">2,2 × RER</option><option value="custom">Personalizado</option></select></div>
+<div class="field hidden" id="customWrap"><label for="customFactor">Fator personalizado</label><input id="customFactor" type="number" min="0.1" step="0.1" value="1.4"></div>
+<div class="field"><label for="meals">Refeições por dia</label><select id="meals"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option value="custom">Personalizar</option></select></div>
+<div class="field hidden" id="customMealsWrap"><label for="customMeals">Número de refeições</label><input id="customMeals" type="number" min="1" max="24" step="1" value="3"></div>
+</div>
+<p class="note">O fator energético deve ser escolhido conforme condição corporal, fase de vida, atividade e objetivo clínico. O fator não é uma prescrição automática.</p>
+</section>
+<section class="card">
+<h2>Alimento</h2>
+<div class="grid">
+<div class="field"><label for="energy">Energia do alimento</label><input id="energy" type="number" min="1" step="any" value="3800"></div>
+<div class="field"><label for="unit">Unidade informada</label><select id="unit"><option value="kg" selected>kcal/kg</option><option value="100g">kcal/100 g</option><option value="g">kcal/g</option></select></div>
+<div class="field full"><label for="foodName">Nome do alimento (opcional)</label><input id="foodName" type="text" placeholder="Ex.: ração / dieta enteral / alimento caseiro"></div>
+</div>
+<p class="note">Use a energia metabolizável (EM) do alimento, conforme rótulo ou informação do fabricante.</p>
+</section>
+<section class="results" aria-live="polite">
+<h2>Resultado calculado</h2>
+<div class="resultgrid">
+<div class="metric"><span>RER • repouso</span><strong id="rer">—</strong><small>kcal/dia</small></div>
+<div class="metric"><span>MER • energia diária</span><strong id="mer">—</strong><small>kcal/dia</small></div>
+<div class="metric"><span>Alimento por dia</span><strong id="daily">—</strong><small>g/dia</small></div>
+<div class="metric"><span>Por refeição</span><strong id="perMeal">—</strong><small>g/refeição</small></div>
+</div>
+<p id="summary" style="font-size:13px;color:#d7eeee;margin:13px 0 0"></p>
+</section>
+<div class="actions"><button class="secondary" id="reset" type="button">Limpar</button><button class="primary" id="copy" type="button">Copiar cálculo</button></div>
+<section class="card">
+<h2>Como o cálculo é feito</h2>
+<p class="note" style="font-size:13px">RER = 70 × peso corporal (kg)<sup>0,75</sup><br>MER = RER × fator energético<br>Gramas/dia = MER ÷ energia (kcal/g)<br>Gramas/refeição = gramas/dia ÷ refeições/dia</p>
+<p class="note">Calculadora de apoio. Confirme a necessidade energética e a dieta individualmente, especialmente em pacientes hospitalizados, pediátricos, obesos, em recuperação ou com doenças concomitantes.</p>
+</section>
+</main>
+<footer>VetNutri • ferramenta de cálculo nutricional veterinário<br>Os dados são calculados no navegador e não são enviados a um servidor.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let species='dog';
+$('dog').onclick=()=>{species='dog';$('dog').classList.add('active');$('cat').classList.remove('active');calculate()};
+$('cat').onclick=()=>{species='cat';$('cat').classList.add('active');$('dog').classList.remove('active');calculate()};
+$('factor').onchange=()=>{$('customWrap').classList.toggle('hidden',$('factor').value!=='custom');calculate()};
+$('meals').onchange=()=>{$('customMealsWrap').classList.toggle('hidden',$('meals').value!=='custom');calculate()};
+['weight','customFactor','customMeals','energy','unit','foodName'].forEach(id=>$(id).addEventListener('input',calculate));
+function n(id){return Number($(id).value)}
+function factor(){return $('factor').value==='custom'?n('customFactor'):Number($('factor').value)}
+function meals(){return $('meals').value==='custom'?n('customMeals'):Number($('meals').value)}
+function fmt(x,d=1){return Number.isFinite(x)?x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'}
+function calculate(){
+ const w=n('weight'),f=factor(),m=meals(),e=n('energy');
+ let kcalg=$('unit').value==='kg'?e/1000:$('unit').value==='100g'?e/100:e;
+ if(!(w>0&&f>0&&m>0&&e>0)){['rer','mer','daily','perMeal'].forEach(id=>$(id).textContent='—');$('summary').textContent='Informe valores válidos para calcular.';return}
+ const rer=70*Math.pow(w,.75),mer=rer*f,grams=mer/kcalg,portion=grams/m;
+ $('rer').textContent=fmt(rer,0);$('mer').textContent=fmt(mer,0);$('daily').textContent=fmt(grams,1);$('perMeal').textContent=fmt(portion,1);
+ const food=$('foodName').value.trim();
+ $('summary').textContent=(food?food+' • ':'')+(species==='dog'?'Cão':'Gato')+' • '+fmt(w,2)+' kg • '+fmt(m,0)+' refeições/dia';
+}
+$('reset').onclick=()=>{ $('weight').value='';$('factor').value='1.4';$('customFactor').value='1.4';$('customWrap').classList.add('hidden');$('meals').value='3';$('customMeals').value='3';$('customMealsWrap').classList.add('hidden');$('energy').value='';$('unit').value='kg';$('foodName').value='';calculate()};
+$('copy').onclick=()=>{const text=`VetNutri\nPaciente: ${species==='dog'?'Cão':'Gato'}\nPeso: ${$('weight').value} kg\nRER: ${$('rer').textContent} kcal/dia\nMER: ${$('mer').textContent} kcal/dia\nAlimento: ${$('daily').textContent} g/dia\nPor refeição (${meals()}): ${$('perMeal').textContent} g`;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{$('copy').textContent='Copiado!';setTimeout(()=>$('copy').textContent='Copiar cálculo',1600)}).catch(()=>alert(text))}else alert(text)};
+calculate();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW:", err));
+  });
+}
+</script>
+</body>
+</html>
